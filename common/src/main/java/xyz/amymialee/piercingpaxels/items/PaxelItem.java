@@ -105,7 +105,7 @@ public class PaxelItem extends MiningToolItem {
 
     @Override
     public float getMiningSpeed(ItemStack stack, BlockState state) {
-        return stack.getDamage() < stack.getMaxDamage() ? super.getMiningSpeed(stack, state) : 0.01f;
+        return stack.getDamage() < stack.getMaxDamage() ? super.getMiningSpeed(stack, state) : Float.MIN_VALUE;
     }
 
     @Override
