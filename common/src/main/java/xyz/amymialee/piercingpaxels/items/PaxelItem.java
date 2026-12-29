@@ -1,6 +1,5 @@
 package xyz.amymialee.piercingpaxels.items;
 
-import dev.architectury.platform.Platform;
 import net.minecraft.block.BlockState;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -57,7 +56,7 @@ public class PaxelItem extends MiningToolItem {
             return TypedActionResult.success(stack);
         }
         user.setCurrentHand(hand);
-        return TypedActionResult.consume(stack);
+        return super.use(world, user, hand);
     }
 
     @Override
@@ -68,7 +67,7 @@ public class PaxelItem extends MiningToolItem {
                 ability.activate(upgrade, stack, world, user);
             }
         }
-        return stack;
+        return super.finishUsing(stack, world, user);
     }
 
     @Override
@@ -82,7 +81,7 @@ public class PaxelItem extends MiningToolItem {
             }
             return Math.max((int) time, 1);
         }
-        return 0;
+        return super.getMaxUseTime(stack, user);
     }
 
     @Override
@@ -91,7 +90,7 @@ public class PaxelItem extends MiningToolItem {
         if (!upgrade.isEmpty()) {
             return UseAction.BOW;
         }
-        return UseAction.NONE;
+        return super.getUseAction(stack);
     }
 
     @Override
@@ -112,7 +111,7 @@ public class PaxelItem extends MiningToolItem {
     @Override
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.damage(1, attacker, EquipmentSlot.MAINHAND);
-        return true;
+        return super.postHit(stack, target, attacker);
     }
 
     @Override
@@ -128,12 +127,10 @@ public class PaxelItem extends MiningToolItem {
 
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
-        if (Platform.isFabric()) {
-            ItemStack stack = context.getStack();
-            ItemStack upgrade = getUpgrade(stack, PaxelSlot.UTILITY);
-            if (!context.getWorld().isClient() && upgrade.getItem() instanceof UtilityUpgradeItem utility) {
-                return utility.usedOnBlock(context);
-            }
+        ItemStack stack = context.getStack();
+        ItemStack upgrade = getUpgrade(stack, PaxelSlot.UTILITY);
+        if (!context.getWorld().isClient() && upgrade.getItem() instanceof UtilityUpgradeItem utility) {
+            return utility.usedOnBlock(context);
         }
         return super.useOnBlock(context);
     }

@@ -1,6 +1,5 @@
 package xyz.amymialee.piercingpaxels.screens;
 
-import dev.architectury.platform.Platform;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
@@ -42,21 +41,12 @@ public class PaxelScreenHandler extends ScreenHandler {
                 return stack.getItem() instanceof PassiveUpgradeItem;
             }
         });
-        if (Platform.isFabric()) {
-            this.addSlot(new Slot(this.stackInventory, 2, 98, 20) {
-                @Override
-                public boolean canInsert(ItemStack stack) {
-                    return stack.getItem() instanceof UtilityUpgradeItem;
-                }
-            });
-        } else {
-            this.addSlot(new Slot(this.stackInventory, 2, 512, 512) {
-                @Override
-                public boolean canInsert(ItemStack stack) {
-                    return stack.getItem() instanceof UtilityUpgradeItem;
-                }
-            });
-        }
+        this.addSlot(new Slot(this.stackInventory, 2, 98, 20) {
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return stack.getItem() instanceof UtilityUpgradeItem;
+            }
+        });
         this.addSlot(new Slot(this.stackInventory, 3, 134, 20) {
             @Override
             public boolean canInsert(ItemStack stack) {
@@ -74,13 +64,12 @@ public class PaxelScreenHandler extends ScreenHandler {
     }
 
     private void readNBT() {
-        if (this.stack.contains(PiercingPaxels.PAXEL.get())) {
-            PaxelComponent paxel = this.stack.get(PiercingPaxels.PAXEL.get());
+        if (this.stack.get(PiercingPaxels.PAXEL.get()) instanceof PaxelComponent(ItemStack ability, ItemStack passive, ItemStack utility, ItemStack durability)) {
             this.stackInventory.clear();
-            this.stackInventory.setStack(0, paxel.ability());
-            this.stackInventory.setStack(1, paxel.passive());
-            this.stackInventory.setStack(2, paxel.utility());
-            this.stackInventory.setStack(3, paxel.durability());
+            this.stackInventory.setStack(0, ability);
+            this.stackInventory.setStack(1, passive);
+            this.stackInventory.setStack(2, utility);
+            this.stackInventory.setStack(3, durability);
         }
     }
 

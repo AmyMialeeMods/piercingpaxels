@@ -1,4 +1,4 @@
-package xyz.amymialee.piercingpaxels.mixin;
+package xyz.amymialee.piercingpaxels.neoforge.mixin;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -16,26 +16,26 @@ import xyz.amymialee.piercingpaxels.items.upgrades.DurabilityUpgradeItem;
 
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
-    @Shadow public abstract Item getItem();
+	@Shadow public abstract Item getItem();
 
 	@Definition(id = "i", local = @Local(type = int.class, ordinal = 1))
 	@Definition(id = "getMaxDamage", method = "Lnet/minecraft/item/ItemStack;getMaxDamage()I")
 	@Expression("i >= this.getMaxDamage()")
-	@ModifyExpressionValue(method = "damage(ILnet/minecraft/server/world/ServerWorld;Lnet/minecraft/server/network/ServerPlayerEntity;Ljava/util/function/Consumer;)V", at = @At(value = "MIXINEXTRAS:EXPRESSION"))
+	@ModifyExpressionValue(method = "hurtAndBreak(ILnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/LivingEntity;Ljava/util/function/Consumer;)V", at = @At(value = "MIXINEXTRAS:EXPRESSION"))
 	private boolean piercingPaxels$paxelDamage(boolean original) {
-        if (original && this.getItem() instanceof PaxelItem) {
-            return false;
-        }
+		if (original && this.getItem() instanceof PaxelItem) {
+			return false;
+		}
 		return original;
 	}
 
-    @WrapOperation(method = "damage(ILnet/minecraft/server/world/ServerWorld;Lnet/minecraft/server/network/ServerPlayerEntity;Ljava/util/function/Consumer;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;setDamage(I)V"))
-    private void piercingPaxels$upgradeDamage(ItemStack stack, int amount, Operation<Void> operation) {
-        ItemStack upgrade = DurabilityUpgradeItem.getUpgrade(stack);
-        if (!upgrade.isEmpty()) {
-            operation.call(stack, ((DurabilityUpgradeItem) upgrade.getItem()).getDurabilityCost(upgrade, stack, amount));
-        } else {
-            operation.call(stack, amount);
-        }
-    }
+	@WrapOperation(method = "hurtAndBreak(ILnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/LivingEntity;Ljava/util/function/Consumer;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;setDamage(I)V"))
+	private void piercingPaxels$upgradeDamage(ItemStack stack, int amount, Operation<Void> operation) {
+		ItemStack upgrade = DurabilityUpgradeItem.getUpgrade(stack);
+		if (!upgrade.isEmpty()) {
+			operation.call(stack, ((DurabilityUpgradeItem) upgrade.getItem()).getDurabilityCost(upgrade, stack, amount));
+		} else {
+			operation.call(stack, amount);
+		}
+	}
 }

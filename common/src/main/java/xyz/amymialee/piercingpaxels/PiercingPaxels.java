@@ -1,7 +1,6 @@
 package xyz.amymialee.piercingpaxels;
 
 import com.google.common.base.Suppliers;
-import dev.architectury.platform.Platform;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrarManager;
@@ -65,6 +64,10 @@ public class PiercingPaxels {
     public static final RegistrySupplier<Item> PASSIVE_SMELT = ITEMS.register(id("passive_smelt"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> PASSIVE_SILENCE = ITEMS.register(id("passive_silence"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> PASSIVE_VACUUM = ITEMS.register(id("passive_vacuum"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    //Utilities
+    public static final RegistrySupplier<Item> USAGE_AXE = ITEMS.register(id("usage_axe"), () -> new UtilityStrippingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    public static final RegistrySupplier<Item> USAGE_SHOVEL = ITEMS.register(id("usage_shovel"), () -> new UtilityPavingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    public static final RegistrySupplier<Item> USAGE_HOE = ITEMS.register(id("usage_hoe"), () -> new UtilityFarmingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     //Durability Upgrades
     public static final RegistrySupplier<Item> UPGRADE_RESTORATION = ITEMS.register(id("upgrade_restoration"), () -> new DurabilityRestorationUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> UPGRADE_UNBREAKABILITY = ITEMS.register(id("upgrade_unbreakable"), () -> new DurabilityUnbreakabilityUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
@@ -74,11 +77,7 @@ public class PiercingPaxels {
     public static final RegistrySupplier<ComponentType<PaxelComponent>> PAXEL = DATA_COMPONENT_TYPES.register(id("paxel"), () -> ComponentType.<PaxelComponent>builder().codec(PaxelComponent.CODEC).packetCodec(PaxelComponent.PACKET_CODEC).build());
 
     public static void init() {
-        if (Platform.isFabric()) {
-            RegistrySupplier<Item> USAGE_AXE = ITEMS.register(id("usage_axe"), () -> new UtilityStrippingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-            RegistrySupplier<Item> USAGE_SHOVEL = ITEMS.register(id("usage_shovel"), () -> new UtilityPavingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-            RegistrySupplier<Item> USAGE_HOE = ITEMS.register(id("usage_hoe"), () -> new UtilityFarmingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-        }
+        // NO-OP
     }
 
     public static Identifier id(String path) {
