@@ -1,17 +1,21 @@
 package xyz.amymialee.piercingpaxels.neoforge.mixin;
 
 import com.google.common.collect.Sets;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import xyz.amymialee.piercingpaxels.PiercingPaxels;
 import xyz.amymialee.piercingpaxels.items.PaxelItem;
+import xyz.amymialee.piercingpaxels.items.upgrades.DurabilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.util.PaxelSlot;
 
 import java.util.Set;
+import java.util.function.Consumer;
 
 @Mixin(value = PaxelItem.class, remap = false)
 public class PaxelItemMixin extends Item {
@@ -48,5 +52,15 @@ public class PaxelItemMixin extends Item {
 		}
 
 		return super.canPerformAction(stack, itemAbility);
+	}
+
+	@Override
+	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+		ItemStack upgrade = DurabilityUpgradeItem.getUpgrade(stack);
+		if (!upgrade.isEmpty()) {
+			return super.damageItem(stack, ((DurabilityUpgradeItem) upgrade.getItem()).getDurabilityCost(upgrade, stack, amount), entity, onBroken);
+		} else {
+			return super.damageItem(stack, amount, entity, onBroken);
+		}
 	}
 }

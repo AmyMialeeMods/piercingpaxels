@@ -1,10 +1,13 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "mixinextras": {"minVersion": "0.5.0"},
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "package": "xyz.amymialee.piercingpaxels.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ItemStackMixin",
     "PaxelItemMixin"
   ],
   "client": [
