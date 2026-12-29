@@ -14,7 +14,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.MiningToolItem;
-import net.minecraft.item.PickaxeItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.tooltip.TooltipData;
 import net.minecraft.item.tooltip.TooltipType;
@@ -45,7 +44,7 @@ import java.util.Optional;
 
 public class PaxelItem extends MiningToolItem {
     public PaxelItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Settings settings) {
-        super(material, PiercingPaxels.PAXEL_MINEABLE, settings.attributeModifiers(PickaxeItem.createAttributeModifiers(material, attackDamage, attackSpeed)).maxDamage(material.getDurability() * 5));
+        super(material, PiercingPaxels.PAXEL_MINEABLE, settings.attributeModifiers(MiningToolItem.createAttributeModifiers(material, attackDamage, attackSpeed)).maxDamage(material.getDurability() * 5));
     }
 
     @Override
