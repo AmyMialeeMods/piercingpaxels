@@ -15,8 +15,6 @@ import xyz.amymialee.piercingpaxels.util.PaxelTooltipData;
 @EventBusSubscriber(modid = PiercingPaxels.MOD_ID)
 public class PiercingPaxelsNeoForge {
     public PiercingPaxelsNeoForge(IEventBus modEventBus) {
-        //TODO
-//        EventBuses.registerModEventBus(PiercingPaxels.MOD_ID, FMLJavaModLoadingContext.get().getModEventBus());
         PiercingPaxels.init();
     }
 
