@@ -10,11 +10,12 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.SmeltingRecipe;
+import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -27,6 +28,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.amymialee.piercingpaxels.PiercingPaxels;
 import xyz.amymialee.piercingpaxels.items.upgrades.PassiveUpgradeItem;
 
@@ -36,9 +38,9 @@ import java.util.List;
 @Mixin(Block.class)
 public abstract class BlockMixin {
     @Inject(method = "onBreak", at = @At("HEAD"), cancellable = true)
-    public void piercingPaxels$quietNow(World world, BlockPos pos, BlockState state, PlayerEntity player, CallbackInfo ci) {
+    public void piercingPaxels$quietNow(World world, BlockPos pos, BlockState state, PlayerEntity player, CallbackInfoReturnable<BlockState> cir) {
         if (PassiveUpgradeItem.hasUpgrade(player, PiercingPaxels.PASSIVE_SILENCE.get())) {
-            ci.cancel();
+            cir.setReturnValue(state);
         }
     }
 
@@ -83,16 +85,12 @@ public abstract class BlockMixin {
     }
 
     @Unique
-    private static final SimpleInventory furnace = new SimpleInventory(3);
-
-    @Unique
     private static ItemStack simulateSmelt(World world, ItemStack input) {
-        furnace.clear();
-        furnace.setStack(0, input);
-        List<SmeltingRecipe> recipes = world.getRecipeManager().getAllMatches(RecipeType.SMELTING, furnace, world);
-        for (SmeltingRecipe recipe : recipes) {
-            if (recipe.getOutput(world.getRegistryManager()) != null && !recipe.getOutput(world.getRegistryManager()).isEmpty()) {
-                ItemStack output = recipe.getOutput(world.getRegistryManager()).copy();
+        List<RecipeEntry<SmeltingRecipe>> recipes = world.getRecipeManager().getAllMatches(RecipeType.SMELTING, new SingleStackRecipeInput(input), world);
+        for (RecipeEntry<SmeltingRecipe> entry : recipes) {
+            SmeltingRecipe recipe = entry.value();
+            if (recipe.getResult(world.getRegistryManager()) != null && !recipe.getResult(world.getRegistryManager()).isEmpty()) {
+                ItemStack output = recipe.getResult(world.getRegistryManager()).copy();
                 output.setCount(output.getCount() * input.getCount());
                 return output;
             }

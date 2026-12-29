@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "RCR",
-    "CSC",
+    "CVC",
     "RCR"
   ],
   "key": {
@@ -12,11 +12,11 @@
     "R": {
       "item": "minecraft:redstone"
     },
-    "S": {
-      "item": "minecraft:sculk"
+    "V": {
+      "item": "minecraft:hopper"
     }
   },
   "result": {
-    "item": "piercingpaxels:passive_silence"
+    "id": "piercingpaxels:passive_vacuum"
   }
 }

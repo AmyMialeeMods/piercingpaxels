@@ -6,16 +6,15 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.util.Hand;
 import xyz.amymialee.piercingpaxels.PiercingPaxels;
+import xyz.amymialee.piercingpaxels.components.PaxelComponent;
 import xyz.amymialee.piercingpaxels.items.upgrades.AbilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.DurabilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.PassiveUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.UtilityUpgradeItem;
-import xyz.amymialee.piercingpaxels.util.PaxelSlot;
 
 public class PaxelScreenHandler extends ScreenHandler {
     private static final int SLOT_COUNT = 4;
@@ -75,19 +74,18 @@ public class PaxelScreenHandler extends ScreenHandler {
     }
 
     private void readNBT() {
-        if (this.stack.getNbt() != null) {
+        if (this.stack.contains(PiercingPaxels.PAXEL.get())) {
+            PaxelComponent paxel = this.stack.get(PiercingPaxels.PAXEL.get());
             this.stackInventory.clear();
-            for (int i = 0; i < PaxelSlot.values().length; i++) {
-                this.stackInventory.setStack(i, ItemStack.fromNbt(this.stack.getOrCreateNbt().getCompound(PaxelSlot.values()[i].toString())));
-            }
+            this.stackInventory.setStack(0, paxel.ability());
+            this.stackInventory.setStack(1, paxel.passive());
+            this.stackInventory.setStack(2, paxel.utility());
+            this.stackInventory.setStack(3, paxel.durability());
         }
     }
 
     private void writeNBT() {
-        for (int i = 0; i < PaxelSlot.values().length; i++) {
-            NbtCompound compound = this.stackInventory.getStack(i).writeNbt(new NbtCompound());
-            this.stack.getOrCreateNbt().put(PaxelSlot.values()[i].toString(), compound);
-        }
+        this.stack.set(PiercingPaxels.PAXEL.get(), new PaxelComponent(this.stackInventory.getStack(0), this.stackInventory.getStack(1), this.stackInventory.getStack(2), this.stackInventory.getStack(3)));
     }
 
     @Override

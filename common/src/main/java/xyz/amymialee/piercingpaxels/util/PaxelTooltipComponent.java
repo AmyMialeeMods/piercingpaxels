@@ -45,8 +45,8 @@ public class PaxelTooltipComponent implements TooltipComponent {
             context.drawItem(stack, n - 1, y - 2, m);
             context.drawItemInSlot(textRenderer, stack, n - 1, y - 2);
             RenderSystem.setShaderTexture(0, slot.getTexture());
-            if (this.rarity.formatting.getColorValue() != null) {
-                int[] color = this.getColors(this.rarity.formatting.getColorValue());
+            if (this.rarity.getFormatting().getColorValue() != null) {
+                int[] color = this.getColors(this.rarity.getFormatting().getColorValue());
                 RenderSystem.setShaderColor(1.0f / (255f / color[0]), 1.0f / (255f / color[1]), 1.0f / (255f / color[2]), 1.0F);
             }
             int offset = slot == PaxelSlot.DURABILITY ? -1 : 0;

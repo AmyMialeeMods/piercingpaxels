@@ -7,25 +7,25 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:stone_sword"
+      "item": "minecraft:golden_sword"
     },
     "P": {
-      "item": "minecraft:stone_pickaxe"
+      "item": "minecraft:golden_pickaxe"
     },
     "A": {
-      "item": "minecraft:stone_axe"
+      "item": "minecraft:golden_axe"
     },
     "O": {
-      "item": "minecraft:stone_shovel"
+      "item": "minecraft:golden_shovel"
     },
     "H": {
-      "item": "minecraft:stone_hoe"
+      "item": "minecraft:golden_hoe"
     },
     "S": {
       "item": "minecraft:stick"
     }
   },
   "result": {
-    "item": "piercingpaxels:stone_paxel"
+    "id": "piercingpaxels:golden_paxel"
   }
 }

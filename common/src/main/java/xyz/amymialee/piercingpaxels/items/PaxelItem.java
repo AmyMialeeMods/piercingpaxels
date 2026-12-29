@@ -2,8 +2,7 @@ package xyz.amymialee.piercingpaxels.items;
 
 import dev.architectury.platform.Platform;
 import net.minecraft.block.BlockState;
-import net.minecraft.client.item.TooltipContext;
-import net.minecraft.client.item.TooltipData;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.Entity;
@@ -16,8 +15,11 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.MiningToolItem;
+import net.minecraft.item.PickaxeItem;
 import net.minecraft.item.ToolMaterial;
-import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.item.tooltip.TooltipData;
+import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -30,7 +32,8 @@ import net.minecraft.util.UseAction;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import xyz.amymialee.piercingpaxels.PiercingPaxels;
+import xyz.amymialee.piercingpaxels.components.PaxelComponent;
 import xyz.amymialee.piercingpaxels.items.upgrades.AbilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.DurabilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.UtilityUpgradeItem;
@@ -43,7 +46,7 @@ import java.util.Optional;
 
 public class PaxelItem extends MiningToolItem {
     public PaxelItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Settings settings) {
-        super(attackDamage, attackSpeed, material, BlockTags.PICKAXE_MINEABLE, settings.maxDamageIfAbsent(material.getDurability() * 5));
+        super(material, PiercingPaxels.PAXEL_MINEABLE, settings.attributeModifiers(PickaxeItem.createAttributeModifiers(material, attackDamage, attackSpeed)).maxDamage(material.getDurability() * 5));
     }
 
     @Override
@@ -69,11 +72,11 @@ public class PaxelItem extends MiningToolItem {
     }
 
     @Override
-    public int getMaxUseTime(ItemStack stack) {
+    public int getMaxUseTime(ItemStack stack, LivingEntity user) {
         ItemStack upgrade = getUpgrade(stack, PaxelSlot.ABILITY);
         if (!upgrade.isEmpty()) {
-            float time = (16 - this.miningSpeed) * 2;
-            int efficiency = EnchantmentHelper.getLevel(Enchantments.EFFICIENCY, stack);
+            float time = (16 - Optional.ofNullable(stack.get(DataComponentTypes.TOOL)).orElseThrow().defaultMiningSpeed()) * 2;
+            int efficiency = user.getRegistryManager().getOptionalWrapper(RegistryKeys.ENCHANTMENT).flatMap(registry -> registry.getOptional(Enchantments.EFFICIENCY)).map(enchantent -> EnchantmentHelper.getLevel(enchantent, stack)).orElse(0);
             if (efficiency > 0) {
                 time -= efficiency + 1;
             }
@@ -102,13 +105,13 @@ public class PaxelItem extends MiningToolItem {
     }
 
     @Override
-    public float getMiningSpeedMultiplier(ItemStack stack, BlockState state) {
-        return stack.getDamage() <= stack.getMaxDamage() ? this.miningSpeed : 0.01f;
+    public float getMiningSpeed(ItemStack stack, BlockState state) {
+        return stack.getDamage() < stack.getMaxDamage() ? super.getMiningSpeed(stack, state) : 0.01f;
     }
 
     @Override
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.damage(1, attacker, e -> e.sendEquipmentBreakStatus(EquipmentSlot.MAINHAND));
+        stack.damage(1, attacker, EquipmentSlot.MAINHAND);
         return true;
     }
 
@@ -124,22 +127,6 @@ public class PaxelItem extends MiningToolItem {
     }
 
     @Override
-    public boolean isSuitableFor(BlockState state) {
-        return this.getMaterial().getMiningLevel() >= getMiningLevel(state);
-    }
-
-    public static int getMiningLevel(BlockState state) {
-        if (state.isIn(BlockTags.NEEDS_DIAMOND_TOOL)) {
-            return 3;
-        } else if (state.isIn(BlockTags.NEEDS_IRON_TOOL)) {
-            return 2;
-        } else if (state.isIn(BlockTags.NEEDS_STONE_TOOL)) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
         if (Platform.isFabric()) {
             ItemStack stack = context.getStack();
@@ -152,7 +139,7 @@ public class PaxelItem extends MiningToolItem {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         boolean empty = true;
         for (PaxelSlot slot : PaxelSlot.values()) {
             ItemStack upgrade = getUpgrade(stack, slot);
@@ -163,7 +150,7 @@ public class PaxelItem extends MiningToolItem {
         }
         if (empty) {
             Rarity rarity = Rarity.values()[Math.max(0, stack.getRarity().ordinal() - 1)];
-            tooltip.add(Text.translatable("item.piercingpaxels.paxel.empty_tooltip").formatted(rarity.formatting));
+            tooltip.add(Text.translatable("item.piercingpaxels.paxel.empty_tooltip").formatted(rarity.getFormatting()));
         }
     }
 
@@ -178,16 +165,21 @@ public class PaxelItem extends MiningToolItem {
     }
 
     public static ItemStack getUpgrade(ItemStack stack, PaxelSlot slot) {
-        if (stack.getNbt() != null && stack.getNbt().contains(slot.toString())) {
-            return ItemStack.fromNbt(stack.getNbt().getCompound(slot.toString()));
+        if (stack.get(PiercingPaxels.PAXEL.get()) instanceof PaxelComponent(ItemStack ability, ItemStack passive, ItemStack utility, ItemStack durability)) {
+			return switch (slot) {
+		        case ABILITY -> ability;
+		        case PASSIVE -> passive;
+		        case UTILITY -> utility;
+		        case DURABILITY -> durability;
+	        };
         }
         return ItemStack.EMPTY;
     }
 
     @Override
     public int getItemBarColor(ItemStack stack) {
-        if (stack.getRarity().formatting.getColorValue() != null) {
-            return stack.getRarity().formatting.getColorValue();
+        if (stack.getRarity().getFormatting().getColorValue() != null) {
+            return stack.getRarity().getFormatting().getColorValue();
         }
         return super.getItemBarColor(stack);
     }

@@ -7,25 +7,25 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:netherite_sword"
+      "item": "minecraft:iron_sword"
     },
     "P": {
-      "item": "minecraft:netherite_pickaxe"
+      "item": "minecraft:iron_pickaxe"
     },
     "A": {
-      "item": "minecraft:netherite_axe"
+      "item": "minecraft:iron_axe"
     },
     "O": {
-      "item": "minecraft:netherite_shovel"
+      "item": "minecraft:iron_shovel"
     },
     "H": {
-      "item": "minecraft:netherite_hoe"
+      "item": "minecraft:iron_hoe"
     },
     "S": {
       "item": "minecraft:stick"
     }
   },
   "result": {
-    "item": "piercingpaxels:netherite_paxel"
+    "id": "piercingpaxels:iron_paxel"
   }
 }

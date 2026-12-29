@@ -13,10 +13,10 @@
       "item": "minecraft:amethyst_shard"
     },
     "I": {
-      "item": "minecraft:iron_block"
+      "item": "minecraft:iron_ingot"
     }
   },
   "result": {
-    "item": "piercingpaxels:active_wall"
+    "id": "piercingpaxels:active_tunnel"
   }
 }

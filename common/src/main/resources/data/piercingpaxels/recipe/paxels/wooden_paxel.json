@@ -7,25 +7,25 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:iron_sword"
+      "item": "minecraft:wooden_sword"
     },
     "P": {
-      "item": "minecraft:iron_pickaxe"
+      "item": "minecraft:wooden_pickaxe"
     },
     "A": {
-      "item": "minecraft:iron_axe"
+      "item": "minecraft:wooden_axe"
     },
     "O": {
-      "item": "minecraft:iron_shovel"
+      "item": "minecraft:wooden_shovel"
     },
     "H": {
-      "item": "minecraft:iron_hoe"
+      "item": "minecraft:wooden_hoe"
     },
     "S": {
       "item": "minecraft:stick"
     }
   },
   "result": {
-    "item": "piercingpaxels:iron_paxel"
+    "id": "piercingpaxels:wooden_paxel"
   }
 }

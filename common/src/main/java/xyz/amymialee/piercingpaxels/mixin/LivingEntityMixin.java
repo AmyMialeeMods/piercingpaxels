@@ -6,6 +6,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,8 +23,8 @@ public abstract class LivingEntityMixin extends Entity {
         super(type, world);
     }
 
-    @WrapOperation(method = "clearActiveItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;emitGameEvent(Lnet/minecraft/world/event/GameEvent;)V"))
-    public void piercingPaxels$useMeSilently(LivingEntity entity, GameEvent event, Operation<Void> operation) {
+    @WrapOperation(method = "clearActiveItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;emitGameEvent(Lnet/minecraft/registry/entry/RegistryEntry;)V"))
+    public void piercingPaxels$useMeSilently(LivingEntity entity, RegistryEntry<GameEvent> event, Operation<Void> operation) {
         if (!PassiveUpgradeItem.hasUpgrade(this.activeItemStack, PiercingPaxels.PASSIVE_SILENCE.get())) {
             operation.call(entity, event);
         }

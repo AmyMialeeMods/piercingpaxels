@@ -13,10 +13,10 @@
       "item": "minecraft:lapis_lazuli"
     },
     "I": {
-      "item": "minecraft:iron_axe"
+      "item": "minecraft:iron_hoe"
     }
   },
   "result": {
-    "item": "piercingpaxels:usage_axe"
+    "id": "piercingpaxels:usage_hoe"
   }
 }
