@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/AmyMialeeMods/piercingpaxels/issues"
+
+[[mods]]
+modId = "piercingpaxels"
+version = "${version}"
+displayName = "Piercing Paxels"
+logoFile = "icon.png"
+authors="AmyMialee"
+description = '''Dynamic Upgradable Multi-tools!'''
+
+[[mixins]]
+config="piercingpaxels.mixins.json"
+[[mixins]]
+config="piercingpaxels-common.mixins.json"
+
+[[dependencies.piercingpaxels]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.piercingpaxels]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21,1.22)"
+ordering = "NONE"
+side = "BOTH"

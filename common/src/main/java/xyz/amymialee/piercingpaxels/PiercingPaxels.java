@@ -1,21 +1,25 @@
 package xyz.amymialee.piercingpaxels;
 
 import com.google.common.base.Suppliers;
-import dev.architectury.platform.Platform;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrarManager;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.block.Block;
+import net.minecraft.component.ComponentType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolMaterials;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.resource.featuretoggle.FeatureFlags;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
+import xyz.amymialee.piercingpaxels.components.PaxelComponent;
 import xyz.amymialee.piercingpaxels.items.PaxelItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.AbilityHoleUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.AbilityTunnelUpgradeItem;
@@ -33,6 +37,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("unused")
 public class PiercingPaxels {
     public static final String MOD_ID = "piercingpaxels";
+    public static final TagKey<Block> PAXEL_MINEABLE = TagKey.of(RegistryKeys.BLOCK, id("mineable/paxel"));
     public static final Supplier<RegistrarManager> MANAGER = Suppliers.memoize(() -> RegistrarManager.get(MOD_ID));
     //Screen Handlers
     public static final Registrar<ScreenHandlerType<?>> SCREEN_HANDLERS = MANAGER.get().get(Registries.SCREEN_HANDLER);
@@ -59,20 +64,24 @@ public class PiercingPaxels {
     public static final RegistrySupplier<Item> PASSIVE_SMELT = ITEMS.register(id("passive_smelt"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> PASSIVE_SILENCE = ITEMS.register(id("passive_silence"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> PASSIVE_VACUUM = ITEMS.register(id("passive_vacuum"), () -> new PassiveUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    //Utilities
+    public static final RegistrySupplier<Item> USAGE_AXE = ITEMS.register(id("usage_axe"), () -> new UtilityStrippingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    public static final RegistrySupplier<Item> USAGE_SHOVEL = ITEMS.register(id("usage_shovel"), () -> new UtilityPavingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
+    public static final RegistrySupplier<Item> USAGE_HOE = ITEMS.register(id("usage_hoe"), () -> new UtilityFarmingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     //Durability Upgrades
     public static final RegistrySupplier<Item> UPGRADE_RESTORATION = ITEMS.register(id("upgrade_restoration"), () -> new DurabilityRestorationUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
     public static final RegistrySupplier<Item> UPGRADE_UNBREAKABILITY = ITEMS.register(id("upgrade_unbreakable"), () -> new DurabilityUnbreakabilityUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
 
+    // 1.21 Garbage
+    public static final Registrar<ComponentType<?>> DATA_COMPONENT_TYPES = MANAGER.get().get(Registries.DATA_COMPONENT_TYPE);
+    public static final RegistrySupplier<ComponentType<PaxelComponent>> PAXEL = DATA_COMPONENT_TYPES.register(id("paxel"), () -> ComponentType.<PaxelComponent>builder().codec(PaxelComponent.CODEC).packetCodec(PaxelComponent.PACKET_CODEC).build());
+
     public static void init() {
-        if (Platform.isFabric()) {
-            RegistrySupplier<Item> USAGE_AXE = ITEMS.register(id("usage_axe"), () -> new UtilityStrippingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-            RegistrySupplier<Item> USAGE_SHOVEL = ITEMS.register(id("usage_shovel"), () -> new UtilityPavingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-            RegistrySupplier<Item> USAGE_HOE = ITEMS.register(id("usage_hoe"), () -> new UtilityFarmingUpgradeItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON).arch$tab(PiercingPaxels.PIERCING_PAXELS_ITEM_GROUP)));
-        }
+        // NO-OP
     }
 
     public static Identifier id(String path) {
-        return new Identifier(MOD_ID, path);
+        return Identifier.of(MOD_ID, path);
     }
 
     public static ItemStack getDefaultStack() {

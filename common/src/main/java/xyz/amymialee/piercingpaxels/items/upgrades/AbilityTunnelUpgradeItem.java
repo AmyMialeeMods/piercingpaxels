@@ -31,7 +31,7 @@ public class AbilityTunnelUpgradeItem extends AbilityUpgradeItem {
                             pos = blockHitResult.getBlockPos().add(direction.getVector().multiply(-i));
                         }
                         BlockState state = world.getBlockState(pos);
-                        if (pos != null && paxelItem.getMaterial().getMiningLevel() >= PaxelItem.getMiningLevel(state) && state.getHardness(world, pos) != -1) {
+                        if (pos != null && paxelItem.isCorrectForDrops(itemStack, state) && state.getHardness(world, pos) != -1) {
                             player.interactionManager.tryBreakBlock(pos);
                         }
                     }

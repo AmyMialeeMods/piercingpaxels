@@ -1,7 +1,6 @@
 package xyz.amymialee.piercingpaxels.screens;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.architectury.platform.Platform;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.gui.screen.ingame.ScreenHandlerProvider;
@@ -26,7 +25,6 @@ public class PaxelScreen extends HandledScreen<PaxelScreenHandler> implements Sc
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context);
         super.render(context, mouseX, mouseY, delta);
         this.drawMouseoverTooltip(context, mouseX, mouseY);
     }
@@ -47,7 +45,7 @@ public class PaxelScreen extends HandledScreen<PaxelScreenHandler> implements Sc
             RenderSystem.setShaderTexture(0, EMPTY_PASSIVE);
             context.drawTexture(EMPTY_PASSIVE, this.x + 62, this.y + 20, 40, 0, 0, 16, 16, 16, 16);
         }
-        if (Platform.isFabric() && this.handler.getSlot(2).getStack().isEmpty()) {
+        if (this.handler.getSlot(2).getStack().isEmpty()) {
             RenderSystem.setShaderTexture(0, EMPTY_USAGE);
             context.drawTexture(EMPTY_USAGE, this.x + 98, this.y + 20, 40, 0, 0, 16, 16, 16, 16);
         }

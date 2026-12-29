@@ -1,21 +1,19 @@
 package xyz.amymialee.piercingpaxels.screens;
 
-import dev.architectury.platform.Platform;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.util.Hand;
 import xyz.amymialee.piercingpaxels.PiercingPaxels;
+import xyz.amymialee.piercingpaxels.components.PaxelComponent;
 import xyz.amymialee.piercingpaxels.items.upgrades.AbilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.DurabilityUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.PassiveUpgradeItem;
 import xyz.amymialee.piercingpaxels.items.upgrades.UtilityUpgradeItem;
-import xyz.amymialee.piercingpaxels.util.PaxelSlot;
 
 public class PaxelScreenHandler extends ScreenHandler {
     private static final int SLOT_COUNT = 4;
@@ -43,21 +41,12 @@ public class PaxelScreenHandler extends ScreenHandler {
                 return stack.getItem() instanceof PassiveUpgradeItem;
             }
         });
-        if (Platform.isFabric()) {
-            this.addSlot(new Slot(this.stackInventory, 2, 98, 20) {
-                @Override
-                public boolean canInsert(ItemStack stack) {
-                    return stack.getItem() instanceof UtilityUpgradeItem;
-                }
-            });
-        } else {
-            this.addSlot(new Slot(this.stackInventory, 2, 512, 512) {
-                @Override
-                public boolean canInsert(ItemStack stack) {
-                    return stack.getItem() instanceof UtilityUpgradeItem;
-                }
-            });
-        }
+        this.addSlot(new Slot(this.stackInventory, 2, 98, 20) {
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return stack.getItem() instanceof UtilityUpgradeItem;
+            }
+        });
         this.addSlot(new Slot(this.stackInventory, 3, 134, 20) {
             @Override
             public boolean canInsert(ItemStack stack) {
@@ -75,19 +64,17 @@ public class PaxelScreenHandler extends ScreenHandler {
     }
 
     private void readNBT() {
-        if (this.stack.getNbt() != null) {
+        if (this.stack.get(PiercingPaxels.PAXEL.get()) instanceof PaxelComponent(ItemStack ability, ItemStack passive, ItemStack utility, ItemStack durability)) {
             this.stackInventory.clear();
-            for (int i = 0; i < PaxelSlot.values().length; i++) {
-                this.stackInventory.setStack(i, ItemStack.fromNbt(this.stack.getOrCreateNbt().getCompound(PaxelSlot.values()[i].toString())));
-            }
+            this.stackInventory.setStack(0, ability);
+            this.stackInventory.setStack(1, passive);
+            this.stackInventory.setStack(2, utility);
+            this.stackInventory.setStack(3, durability);
         }
     }
 
     private void writeNBT() {
-        for (int i = 0; i < PaxelSlot.values().length; i++) {
-            NbtCompound compound = this.stackInventory.getStack(i).writeNbt(new NbtCompound());
-            this.stack.getOrCreateNbt().put(PaxelSlot.values()[i].toString(), compound);
-        }
+        this.stack.set(PiercingPaxels.PAXEL.get(), new PaxelComponent(this.stackInventory.getStack(0), this.stackInventory.getStack(1), this.stackInventory.getStack(2), this.stackInventory.getStack(3)));
     }
 
     @Override
